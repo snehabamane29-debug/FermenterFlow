@@ -513,18 +513,27 @@ export default function Home() {
                 ["Active Projects", activeProjects, "#0891b2"],
                 ["Completed", completedProjects, "#16a34a"],
                 ["Delayed", delayedProjects, "#dc2626"],
-              ].map(([title, number, color]) => (
-                <div
-                  key={String(title)}
-                  style={{
-                    ...cardStyle,
-                    borderLeft: `5px solid ${color}`,
-                  }}
-                >
-                  <p style={{ color: "#64748b" }}>{title}</p>
-                  <h2 style={{ fontSize: "30px", color }}>{number}</h2>
-                </div>
-              ))}
+              ].map((item) => {
+  const title = String(item[0]);
+  const number = Number(item[1]);
+  const color = String(item[2]);
+
+  return (
+    <div
+      key={title}
+      style={{
+        ...cardStyle,
+        borderLeft: `5px solid ${color}`,
+      }}
+    >
+      <p style={{ color: "#64748b" }}>{title}</p>
+      <h2 style={{ fontSize: "30px", color: color }}>{number}</h2>
+    </div>
+  );
+})}
+                
+                  
+                  
             </div>
 
             <section style={cardStyle}>
